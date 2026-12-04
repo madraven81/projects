@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITEPLAST · Склеп Полимеров</title>
+<meta name="description" content="Пластик вечен. Плоть — нет. Пародийный готический лендинг на тамбовскую компанию ЭлитПласт.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0a0c'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%238a0303'%3E%E2%98%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== SVG-спрайт: черепа, вороны, свечи, колбы, летучие мыши ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-skull" viewBox="0 0 64 64">
+      <path d="M32 4C17 4 8 14 8 27c0 7 3 12 7 16v8c0 3 2 5 5 5h4v-7h4v7h8v-7h4v7h4c3 0 5-2 5-5v-8c4-4 7-9 7-16C56 14 47 4 32 4z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="22" cy="28" r="6" fill="currentColor"/><circle cx="42" cy="28" r="6" fill="currentColor"/>
+      <path d="M32 33l-3 7h6z" fill="currentColor"/>
+      <path d="M19 44c3-2 6-2 9 0M36 44c3-2 6-2 9 0" stroke="currentColor" stroke-width="2" fill="none"/>
+    </symbol>
+    <symbol id="i-raven" viewBox="0 0 64 64">
+      <path d="M10 30c6-10 18-16 30-12 6 2 10 7 12 12-6 2-9 6-10 11-2 9-10 15-19 14-8-1-14-8-14-16 0-3 0-6 1-9z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M50 28l12 4-12 3z" fill="currentColor"/>
+      <circle cx="46" cy="26" r="2" fill="currentColor"/>
+      <path d="M22 58l4-9M28 58l1-9M20 44c-4 4-6 9-5 14M34 46c2 5 2 9 0 12" stroke="currentColor" stroke-width="2" fill="none"/>
+    </symbol>
+    <symbol id="i-candle" viewBox="0 0 64 64">
+      <path d="M32 4c-5 6-6 10-2 14 3 3 7 1 7-4 0-3-2-6-5-10z" fill="currentColor" opacity=".85"/>
+      <path d="M32 20v6" stroke="currentColor" stroke-width="2"/>
+      <rect x="22" y="26" width="20" height="32" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M24 30c2 3 2 8 0 12M30 28c-1 4-1 9 0 13" stroke="currentColor" stroke-width="1.5" opacity=".6" fill="none"/>
+      <path d="M16 58h32" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 64 64">
+      <path d="M26 4h12v14l12 30a6 6 0 0 1-5 9H19a6 6 0 0 1-5-9l12-30z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M20 42h24l5 10a4 4 0 0 1-4 5H19a4 4 0 0 1-4-5z" fill="currentColor" opacity=".45"/>
+      <circle cx="28" cy="48" r="2.5" fill="currentColor"/><circle cx="38" cy="44" r="2" fill="currentColor"/>
+      <path d="M24 4h16" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-gargoyle" viewBox="0 0 64 64">
+      <path d="M6 22l12 4-6 6zM58 22l-12 4 6 6z" fill="currentColor"/>
+      <path d="M18 16c4-4 10-6 14-6s10 2 14 6l4 10c1 6-2 10-6 14l-4 14h-4l-2-10h-4l-2 10h-4l-4-14c-4-4-7-8-6-14z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M24 24h6M34 24h6" stroke="currentColor" stroke-width="3"/>
+      <path d="M26 34h12" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-bat" viewBox="0 0 100 40">
+      <path d="M50 14c-4-6-8-8-12-8 2 4 1 8 0 10-4-6-10-9-18-10 3 5 8 8 10 14-6-4-14-5-22-3 6 4 12 7 16 13-8 0-16 2-24 5 10 2 18 2 26 1-4 3-7 6-10 10 8-2 14-1 20 2 5-4 10-5 14-3 4-2 9-1 14 3 6-3 12-4 20-2-3-4-6-7-10-10 8 1 16 1 26-1-8-3-16-5-24-5 4-6 10-9 16-13-8-2-16-1-22 3 2-6 7-9 10-14-8 1-14 4-18 10 1-2 2-10 0-10-4 0-8 2-12 8z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="ash" aria-hidden="true" id="ash"></div>
+<div class="fog fog--1" aria-hidden="true"></div>
+<div class="fog fog--2" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true" id="flash"></div>
+
+<!-- ============ ХЕДЕР ============ -->
+<header class="header" id="header">
+  <a class="brand" href="#top" id="crest" aria-label="Герб рода ЭлитПласт — нажмите трижды">
+    <svg class="crest" viewBox="0 0 80 96" aria-hidden="true">
+      <path d="M8 4h64v54c0 18-16 28-32 34C24 86 8 76 8 58z" fill="#141318" stroke="#a6894b" stroke-width="2"/>
+      <path d="M13 9h54v48c0 15-13 24-27 30C26 81 13 72 13 57z" fill="none" stroke="#8a0303" stroke-width="1.2"/>
+      <path d="M40 18l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#a6894b" opacity=".85"/>
+      <g class="crest-pipes" stroke="#c0c0c8" stroke-width="2" fill="none" opacity=".75">
+        <path d="M22 52v22a4 4 0 0 0 4 4h10"/><path d="M58 52v22a4 4 0 0 1-4 4H44"/>
+      </g>
+      <path d="M30 70h20" stroke="#8a0303" stroke-width="2.5"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">ELITEPLAST</span>
+      <span class="brand-sub">Склеп полимеров · Тамбовъ</span>
+    </span>
+  </a>
+  <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav" id="nav">
+    <a href="#crypt">Склеп продукции</a>
+    <a href="#cursed">Проклятые услуги</a>
+    <a href="#calc">Калькулятор тлена</a>
+    <a href="#contact" class="nav-cta">Призвать менеджера</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="arch arch--hero" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Est. MMII · 24 лета во мраке строительного рынка · Орден ЭлитПласт</p>
+    <h1 class="hero-title">
+      Пластик вечен.<br>
+      <span class="blood">Плоть — нет.</span>
+    </h1>
+    <p class="hero-sub">
+      Полипропиленовые трубы, листы ПНД и фитинги из Склепа Тамбовского — нерушимый обет тлена,
+      что переживёт и вас, и ваш дом, и, вероятно, саму цивилизацию, что даровала им форму.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn--blood" href="#crypt">Спуститься в каталог</a>
+      <a class="btn btn--bone" href="#contact">Заключить кровавый контракт</a>
+    </div>
+    <ul class="hero-facts">
+      <li><svg><use href="#i-candle"/></svg><span><b>С 2002</b> года во тьме</span></li>
+      <li><svg><use href="#i-skull"/></svg><span><b>3 года</b> гарантии — дольше иных жизней</span></li>
+      <li><svg><use href="#i-raven"/></svg><span><b>От 3 дней</b> от литья до ворот</span></li>
+      <li><svg><use href="#i-flask"/></svg><span><b>−41%</b> на окна во искупление</span></li>
+    </ul>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+</section>
+
+<div class="divider" aria-hidden="true"><span></span><svg><use href="#i-skull"/></svg><span></span></div>
+
+<!-- ============ КАТАЛОГ ============ -->
+<section class="section" id="crypt">
+  <header class="section-head">
+    <p class="eyebrow">Склепъ I · Артефакты из полимеров</p>
+    <h2>Склеп продукции</h2>
+    <p class="section-lead">Каждый артефакт отлит службой технического контроля во исполнение древнего манускрипта ГОСТ.
+      Тлен бессилен пред его формой.</p>
+  </header>
+
+  <div class="grid-cards">
+    <article class="card">
+      <svg class="card-icon"><use href="#i-skull"/></svg>
+      <h3>Полипропиленовые трубы</h3>
+      <p class="card-flavour">Вечная темница для души, что по ним течёт. Водопровод и отопление — рукава бездны.</p>
+      <dl class="specs">
+        <div><dt>Морозостойкость</dt><dd>дыхание ледяной бездны</dd></div>
+        <div><dt>Химическая стойкость</dt><dd>невосприимчивость к ядам инквизиции</dd></div>
+        <div><dt>Срок службы</dt><dd>50 лет и более, по обету</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+
+    <article class="card">
+      <svg class="card-icon"><use href="#i-flask"/></svg>
+      <h3>Листовой пластик ПНД</h3>
+      <p class="card-flavour">Алхимический субстрат, переживающий плоть на тысячелетия. Из него же вырубают гробы для отходов.</p>
+      <dl class="specs">
+        <div><dt>Плотность</dt><dd>камень без сердца</dd></div>
+        <div><dt>Влагостойкость</dt><dd>глуха к слёзам дождя</dd></div>
+        <div><dt>Обработка</dt><dd>рез и сварка без крови</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+
+    <article class="card">
+      <svg class="card-icon"><use href="#i-gargoyle"/></svg>
+      <h3>Фитинги и соединения</h3>
+      <p class="card-flavour">Малые скобы, коими скрепляют тропы мёртвых. Без них рассыплется всякий водосток.</p>
+      <dl class="specs">
+        <div><dt>Герметичность</dt><dd>печать молчания</dd></div>
+        <div><dt>Материал</dt><dd>полипропилен, остывшый и закалённый</dd></div>
+        <div><dt>Монтаж</dt><dd>без искр и молитв</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+
+    <article class="card">
+      <svg class="card-icon"><use href="#i-candle"/></svg>
+      <h3>Сварочные прутки</h3>
+      <p class="card-flavour">Стержни-канделябры, что плавят и сращивают полимеры в единую вечность. Огонь, подчинённый.</p>
+      <dl class="specs">
+        <div><dt>Шов</dt><dd>крепче клятвы вампира</dd></div>
+        <div><dt>Диаметр</dt><dd>от тонкого клинка до посоха</dd></div>
+        <div><dt>Температура</dt><dd>адского пламени, но сдержанного</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+
+    <article class="card">
+      <svg class="card-icon"><use href="#i-raven"/></svg>
+      <h3>Пластиковые окна</h3>
+      <p class="card-flavour">Глаза, что глядят наружу, но не впускают холод, ветер и уличный шум. Ламинация — перевоплощение в древо.</p>
+      <dl class="specs">
+        <div><dt>Теплоизоляция</dt><dd>оазис тепла среди зимы</dd></div>
+        <div><dt>Цвета</dt><dd>от смоляного до цвета кости</dd></div>
+        <div><dt>Тень</dt><dd>имитация ценных пород дерева</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+
+    <article class="card">
+      <svg class="card-icon"><use href="#i-gargoyle"/></svg>
+      <h3>Стальные двери «АСТЭЛ»</h3>
+      <p class="card-flavour">Врата, что не отворит ни злоумышленник, ни ветер, ни голодный дух. Лист от 1,5 до 2 мм.</p>
+      <dl class="specs">
+        <div><dt>Огнестойкость</dt><dd>EI60 — свидетель перед пламенем</dd></div>
+        <div><dt>Покров</dt><dd>полимерная порошковая броня</dd></div>
+        <div><dt>Отделка</dt><dd>фрезеровка МДФ, зеркала, молдинги</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+
+    <article class="card">
+      <svg class="card-icon"><use href="#i-flask"/></svg>
+      <h3>Балконы и лоджии</h3>
+      <p class="card-flavour">Подвесные некрополи над бездною улицы. Тёплое остекление — герметичный саркофаг для жильца.</p>
+      <dl class="specs">
+        <div><dt>Холодное остекление</dt><dd>алюминий, экономный как скелет</dd></div>
+        <div><dt>Пластиковое</dt><dd>тепло, которого не даст могила</dd></div>
+        <div><dt>Двери</dt><dd>высокая проходимость, низкий стон</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+
+    <article class="card">
+      <svg class="card-icon"><use href="#i-raven"/></svg>
+      <h3>Порталы и безрамное остекление</h3>
+      <p class="card-flavour">Врата меж мирами: ПСК параллельные, ФС складные «гармошкой», ХС подъёмные. Система «Слайд» и «Книжка».</p>
+      <dl class="specs">
+        <div><dt>Панель «Слайд»</dt><dd>до 150 кг, до 3300 мм</dd></div>
+        <div><dt>Панель «Книжка»</dt><dd>350–850 мм, до 3200 мм</dd></div>
+        <div><dt>I-стекло</dt><dd>энергия, запертая в раме</dd></div>
+      </dl>
+      <a href="#contact" class="card-link">Требовать в гробницу →</a>
+    </article>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span></span><svg><use href="#i-skull"/></svg><span></span></div>
+
+<!-- ============ УСЛУГИ ============ -->
+<section class="section section--alt" id="cursed">
+  <header class="section-head">
+    <p class="eyebrow">Склепъ II · Обряды</p>
+    <h2>Проклятые услуги</h2>
+    <p class="section-lead">Служители культа выполнят обряд с точностью, предписанной нормативной документацией.</p>
+  </header>
+  <ol class="rituals">
+    <li class="ritual">
+      <span class="ritual-num">I</span>
+      <h3>Гадание по камню</h3>
+      <p><b>Замер окон и дверей.</b> Инженеры-замерщики прочтут особенности любого проёма, дабы окно вошло в него, как душа в тело.</p>
+    </li>
+    <li class="ritual">
+      <span class="ritual-num">II</span>
+      <h3>Шествие чёрных колесниц</h3>
+      <p><b>Доставка.</b> Собственный транспортный парк с пирамидами для окон и дверей. Точная дата — известна при подписании договора (контракта).</p>
+    </li>
+    <li class="ritual">
+      <span class="ritual-num">III</span>
+      <h3>Запечатывание шва</h3>
+      <p><b>Установка.</b> Мастера с опытом свыше 10 лет возведут тепло-, звуко-, гидро- и пароизоляцию — мембрану меж миром живых и сквозняком.</p>
+    </li>
+    <li class="ritual">
+      <span class="ritual-num">IV</span>
+      <h3>Скидка во искупление 41%</h3>
+      <p><b>Акция.</b> Окна, двери и стальные врата со скидкой 41%. Вы забыли у нас свою дверь? Придите, заберите её из гробницы.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ КАЛЬКУЛЯТОР ============ -->
+<section class="section" id="calc">
+  <header class="section-head">
+    <p class="eyebrow">Склепъ III · Алхимия сроков</p>
+    <h2>Калькулятор вечности</h2>
+    <p class="section-lead">Выберите субстрат и меру, и мы вопросим мёртвых, сколько веков ваш артефакт пролежит в земле после падения человечества.</p>
+  </header>
+
+  <div class="calc" role="form" aria-labelledby="calcTitle">
+    <h3 id="calcTitle" class="visually-hidden">Калькулятор вечности</h3>
+    <div class="calc-field">
+      <span class="calc-label">Субстрат</span>
+      <div class="chips" id="calcMaterial">
+        <button type="button" class="chip is-active" data-years="500" data-name="ПНД" data-ilvl="полуживой (2)">ПНД · листовой</button>
+        <button type="button" class="chip" data-years="700" data-name="ПВХ" data-ilvl="хладный (1)">ПВХ · профиль</button>
+        <button type="button" class="chip" data-years="1200" data-name="ППР" data-ilvl="неуязвим (0)">ППР · труба</button>
+        <button type="button" class="chip" data-years="250" data-name="Алюминий" data-ilvl="окован (3)">Алюминий · портал</button>
+        <button type="button" class="chip" data-years="900" data-name="Полимер-порошок" data-ilvl="запечатан (0)">Порошок · броня</button>
+      </div>
+    </div>
+
+    <div class="calc-field">
+      <label class="calc-label" for="calcLen">Длина артефакта: <output id="calcLenOut">6</output> м</label>
+      <input type="range" id="calcLen" min="1" max="100" value="6" step="1">
+      <div class="calc-hint"><span>1 м · обрезок</span><span>100 м · змей бездны</span></div>
+    </div>
+
+    <div class="calc-field">
+      <label class="calc-label" for="calcDepth">Глубина захоронения</label>
+      <select id="calcDepth">
+        <option value="1">Под верандой (1 аршин)</option>
+        <option value="1.4" selected>Склеп на 2 метра</option>
+        <option value="2">В толще фундамента (катакомбы)</option>
+        <option value="3">Ядро земли, близ ада</option>
+      </select>
+    </div>
+
+    <button class="btn btn--blood calc-btn" id="calcBtn" type="button">Вопросить мёртвых</button>
+
+    <div class="calc-result" id="calcResult" aria-live="polite" hidden>
+      <p class="calc-verdict" id="calcVerdict"></p>
+      <p class="calc-epitaph" id="calcEpitaph"></p>
+      <button class="calc-rerun" id="calcAgain" type="button">Вопросить снова ↺</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span></span><svg><use href="#i-skull"/></svg><span></span></div>
+
+<!-- ============ ГАРАНТИИ ============ -->
+<section class="section section--alt" id="guarantees">
+  <header class="section-head">
+    <p class="eyebrow">Склепъ IV · Обеты</p>
+    <h2>Наши мрачные гарантии</h2>
+    <p class="section-lead">Мы не обещаем вам вечной жизни. Мы обещаем вечность вашему пластику.</p>
+  </header>
+  <div class="grid-vows">
+    <div class="vow">
+      <svg class="vow-icon"><use href="#i-candle"/></svg>
+      <h3>Контроль качества</h3>
+      <p>Служба технического контроля вскрывает каждую конструкцию на всех стадиях. Качество подтверждено печатью, кровью и ГОСТ — древним манускриптом, коему поклоняются все.</p>
+    </div>
+    <div class="vow">
+      <svg class="vow-icon"><use href="#i-gargoyle"/></svg>
+      <h3>Индивидуальность</h3>
+      <p>Нестандартные окна любой формы, ибо всякая душа нестандартна. Архитектурная задумка будет воплощена, как бы странна она ни была.</p>
+    </div>
+    <div class="vow">
+      <svg class="vow-icon"><use href="#i-skull"/></svg>
+      <h3>Надёжность</h3>
+      <p>На нас можно опереться, как на надгробие. Гарантия на окна 3 года — срок, за который иные смертные проходят весь путь до потусторонья.</p>
+    </div>
+    <div class="vow">
+      <svg class="vow-icon"><use href="#i-raven"/></svg>
+      <h3>Тёплое общение</h3>
+      <p>Личный менеджер-призрак ведёт ваше дело от первой свечи до последней. Он знает чертёж вашей будущей конструкции и ваши тайны.</p>
+    </div>
+    <div class="vow">
+      <svg class="vow-icon"><use href="#i-candle"/></svg>
+      <h3>Сроки от 3 дней</h3>
+      <p>Изготовление от трёх рабочих дней. Быстрее, чем восстаёт из мёртвых всякий приличный упырь.</p>
+    </div>
+    <div class="vow">
+      <svg class="vow-icon"><use href="#i-flask"/></svg>
+      <h3>Превосходство в реестрах</h3>
+      <p>«Лучшее предприятие города» (2007), сто лучших товаров России (2011, 2014) — вписано в летописи, не в колонтитулы.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span></span><svg><use href="#i-skull"/></svg><span></span></div>
+
+<!-- ============ ФОРМА ============ -->
+<section class="section" id="contact">
+  <header class="section-head block-head">
+    <p class="eyebrow">Склепъ V · Призыв</p>
+    <h2>Вызвать дух менеджера</h2>
+    <p class="section-lead">Заполните свиток ниже, и в срок от 3 дней (но не ранее полнолуния и не в субботу и воскресенье) явится дух.</p>
+  </header>
+
+  <form class="summon" id="summonForm" novalidate>
+    <div class="field">
+      <label for="mortalName">Имя смертного</label>
+      <input id="mortalName" name="name" type="text" required minlength="2" placeholder="Граф Иванъ Полипропиленовичъ">
+    </div>
+    <div class="field">
+      <label for="raven">Почтовый ворон <small>(телефон или e-mail)</small></label>
+      <input id="raven" name="raven" type="text" required placeholder="+7 (4752) 565-565 · office@eliteplast.ru">
+    </div>
+    <div class="field">
+      <label for="plea">Суть прошения</label>
+      <textarea id="plea" name="plea" rows="4" required minlength="4" placeholder="Требую запечатать балкон от сквозняков преисподней..."></textarea>
+    </div>
+    <label class="oath">
+      <input type="checkbox" id="oath" required>
+      <span>Я согласен принять обет и не покажу сей слепок менеджеру-экзорцисту.</span>
+    </label>
+    <button class="btn btn--blood btn--block" type="submit">Заключить кровавый контракт</button>
+    <p class="form-err" id="formErr" role="alert" hidden></p>
+  </form>
+</section>
+
+<!-- ============ БОНУС: ордер на скидку (пасхалка спрятана) ============ -->
+<section class="section section--alt seal">
+  <div class="seal-box">
+    <svg class="seal-icon"><use href="#i-candle"/></svg>
+    <h2>Скидка 41% во искупление</h2>
+    <p>Окна, двери и стальные врата — со скидкой 41%. Успейте записаться на замер нынче, до заката последнего страуса.<br><small>Скидка, коей позавидовал бы сам Маммон.</small></p>
+    <a href="#contact" class="btn btn--bone">Призвать через ворона</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ФУТЕР ============ -->
+<footer class="footer" id="footer">
+  <div class="footer-grid">
+    <div>
+      <svg class="footer-crest" aria-hidden="true"><use href="#i-skull"/></svg>
+      <p class="footer-rank">Ordo Plastici Tamoviensis<br><span>сениорский орден бессмертных</span></p>
+    </div>
+    <address class="footer-coords">
+      <p><b>Аббатство:</b> г. Тамбов, ул. Советская, дом 139</p>
+      <p><b>Обрядовая линия:</b> <a href="tel:+74752565565">+7 (4752) 565-565</a> · <a href="tel:+74752565900">+7 (4752) 565-900</a></p>
+      <p><b>Ворон-курьер:</b> <a href="mailto:office@eliteplast.ru">office@eliteplast.ru</a></p>
+      <p><b>Поставщики:</b> <a href="tel:+74752532087">(4752) 53-20-87</a></p>
+      <p><b>Часы бодрствования:</b> ПН–ПТ 9:00–18:00 · СБ, ВС — в гробу</p>
+    </address>
+    <div class="footer-hint">
+      <p class="hint">Нажми на герб трижды,<br>если осмелишься…</p>
+      <p class="hint hint--dim">…или набери <kbd>ПВХ</kbd> / <kbd>GOTH</kbd></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© MMII — MMXXVI · «ЭлитПласт» · Пластик вечен, плоть — нет.</span>
+    <span class="mock-label">Пародия, сотворённая в шутку, без связи с реальной компанией.</span>
+  </div>
+</footer>
+
+<!-- ===== МОДАЛКИ ===== -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<template id="tplForm">
+  <svg class="modal-icon"><use href="#i-raven"/></svg>
+  <h3 id="modalTitle">Ворон отправлен</h3>
+  <p>Менеджер-призрак получил вашу петицию. Он явится в срок от 3 дней — или раньше, если почует запах свечей.</p>
+  <p class="modal-punch">Не забудьте поставить блюдце молока у порога — для добрых духов и для монтажников.</p>
+  <button class="btn btn--bone modal-ok" data-close>Возблагодарить</button>
+</template>
+
+<template id="tplSecret">
+  <svg class="modal-icon modal-icon--blood"><use href="#i-skull"/></svg>
+  <p class="modal-eyebrow">Секретный указъ · Печать сохранена</p>
+  <h3 id="modalTitle">Тайный указ Графа Полипропилена</h3>
+  <p>«Сим указом велит вам: отгрузить со скидкой 13% гробы из листового ПНД — для смертных, кои жаждут вечности ещё при жизни, и для мусора, коий её заслужил».</p>
+  <div class="promo">
+    <code id="promoCode">DRACULA_PVC_666</code>
+    <button class="promo-copy" id="promoCopy" type="button">Скопировать</button>
+  </div>
+  <p class="modal-punch">Предъявите сию печать менеджеру в полнолуние. Не складывайте бумагу пополам — граф рассердится.</p>
+  <button class="btn btn--blood modal-ok" data-close>Склониться</button>
+</template>
+
+<div class="bats" id="bats" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

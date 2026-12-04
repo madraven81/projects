@@ -1,0 +1,27 @@
+name: Deploy gothic landing to Vercel
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "gothic/**"
+      - ".github/workflows/vercel.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Deploy to production
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Set the VERCEL_TOKEN repository secret to deploy from CI."
+            exit 1
+          fi
+          npx --yes vercel@latest deploy --prod --yes --cwd gothic --token "$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
